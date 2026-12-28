@@ -343,8 +343,8 @@ class StandardFormatCommand(sublime_plugin.TextCommand):
                 view_syntax = ''
 
         if view_syntax and view_syntax in get_setting('extensions', []):
-            selectors = get_setting("selectors")
-            selector = selectors[view_syntax]
+            selectors = get_setting("selectors") or {}
+            selector = selectors.get(view_syntax)
         else:
             selector = None
 
